@@ -124,7 +124,8 @@ name supplied to `dotnet new`.
 | `src/AspNetVue.Client/` | Browser UI, navigation, client state, and API consumption. |
 | `tests/` | Unit, HTTP/database integration, and dependency-boundary tests. |
 | `docs/references/` | Implementation references and practical development recipes. |
-| `ARCHITECTURE.md` | Layer responsibilities, dependency rules, and execution guarantees. |
+| `ARCHITECTURE.md` | Application boundaries, dependency directions, and runtime guarantees. |
+| `CODING_STANDARDS.md` | Repo-specific criteria for code review. |
 | `Directory.Build.props` | Shared .NET target framework and build/analyzer policy. |
 | `Directory.Packages.props` | Central NuGet package versions. |
 | `.template.config/` | Template metadata, substitutions, exclusions, and restore action. |
@@ -219,7 +220,6 @@ dotnet new uninstall AspNetVue.Template
 
 ## Development documentation
 
-- [Application architecture](ARCHITECTURE.md): stable layer boundaries and design.
 - [Feature development guide](docs/references/feature-development.md): step-by-step
   templates for implementing server use cases without copying an existing feature.
 - [Persistence](docs/references/persistence.md): mappings, auditing, soft delete, and domain events.

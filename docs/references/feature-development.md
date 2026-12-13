@@ -1,8 +1,8 @@
 # Feature Development Guide
 
 This is the implementation recipe for server features. Read it before adding or
-changing a use case; reading another feature first is not required. For the reasons
-behind these rules, see [Application Architecture](../../ARCHITECTURE.md).
+changing a use case; reading another feature first is not required. For component
+ownership and dependency directions, see [Application Architecture](../../ARCHITECTURE.md).
 
 All shell commands run from the repository root. Server paths below are relative
 to `src/AspNetVue.Server/` unless stated otherwise. The **Notes** domain is a worked
@@ -13,6 +13,9 @@ example, not an implemented feature or a request to scaffold it automatically.
 Add an operation to the domain that owns its data and behavior. Create a new domain
 only for a distinct responsibility, not for every endpoint. Do not import another
 feature's commands, handlers, entities, or errors.
+
+Before extracting code shared by use cases, check the
+[feature and slice boundaries](../../CODING_STANDARDS.md#feature-and-slice-boundaries).
 
 ```text
 Features/{Domain}/

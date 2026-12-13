@@ -59,7 +59,7 @@ Paths are relative to this project. `{Domain}` and `{UseCase}` are placement pat
 
 - Handlers and `IEndpoint` implementations are assembly-scanned and must be sealed. Return `Result`/`Result<T>` from handlers and map failures with `CustomResults.Problem` at endpoints.
 - Keep use-case prefixes on types, such as `CreateTodoCommand`, `CreateTodoHandler`, and `CreateTodoEndpoint`, under `Features/{Domain}/{UseCase}`.
-- Features cannot reference each other; `Authentication`, `Authorization`, `Database`, and `Common` cannot reference features (see root `ARCHITECTURE.md`, “Dependency boundaries” and “Domain ownership and shared kernel”).
+- See [Dependency boundaries](../../ARCHITECTURE.md#dependency-boundaries) before changing feature or infrastructure dependencies.
 - Feature entities/configurations stay in their feature; use `context.Set<T>()`, not feature `DbSet` properties in `ApplicationDbContext`. Preserve table names explicitly. Shared identity entities belong in `Database/Entities/Identity`.
 - Business routes are relative to `/api/v1` and use `.MapToApiVersion(1)`; health stays `/api/health`. Preserve API JSON 404s before the SPA fallback. Update API/OpenAPI documentation and integration tests for route changes; update README only when template usage/setup changes.
 

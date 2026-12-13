@@ -17,14 +17,14 @@ Use these boundaries when deciding where a change belongs:
 | `Directory.Build.props` | Shared .NET target framework, compiler, and analyzer policy. |
 | `Directory.Packages.props` | Central NuGet version ownership; do not scatter versions across projects. |
 | `docker-compose.yml` | Local service topology, networking, ports, and persistent volumes. |
-| `ARCHITECTURE.md` | Application boundaries, dependency rules, and execution guarantees; not detailed implementation recipes. |
+| `ARCHITECTURE.md` | Application map: ownership, dependency directions, and runtime guarantees. Read before changes that cross component boundaries. |
+| `CODING_STANDARDS.md` | Repo-specific judgment calls for code review. |
 | `docs/references/` | Implementation mechanisms and recipes; `feature-development.md` explains how to build server features/use cases. |
 
 ## Scope and setup
 
 - Use .NET 10 SDK and Bun 1.x. Scaffolding restores NuGet, not Bun dependencies.
 - Subproject instructions: `src/AspNetVue.Server/AGENTS.md` and `src/AspNetVue.Client/AGENTS.md`. For changes under `tests/`, also read the server instructions; read both subproject files when changing API/client contracts.
-- `ARCHITECTURE.md` documents layer responsibilities, dependency boundaries, persistence/event semantics, and extension rules; tooling quirks belong in subproject instructions.
 
 ## Cross-project verification
 
